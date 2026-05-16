@@ -1,18 +1,8 @@
-## Getting Started
+En esta tarea la clase Servidor es la que se encarga de gestionar todo. Primero abre la comunicación para esperar la conexión de los clientes. Cuando un cliente se conecta, se procede al lanzamiento de un thread para gestionar la petición del cliente. 
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Cada thread generado procesa la petición del cliente. Primero abre los flujos de entrada y salida, y según los datos de entrada proporcionados por el cliente, genera una respuesta y devuelve la página acorde a la solicitud. Si no se pide ninguna página concreta, muestra la bienvenida por defecto. Si se solicita la página “contacto” o la página “curiosidad”, devuelve el contenido acorde. En caso de que la solicitud no coincida con ninguna de las opciones, devolverá una notificación de “error”, clarificando que la página solicitada no existe.
 
-## Folder Structure
+Tras procesar la petición del cliente, el propio thread cierra la conexión del socket del cliente.
 
-The workspace contains two folders by default, where:
+En este caso el servidor siempre está esperando entradas de cliente con un bucle while(true), simulando un servidor que está siempre encendido. 
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
-
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
-
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
